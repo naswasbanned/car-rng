@@ -14,6 +14,39 @@ export type CarStats = {
 	Fuel: number,
 }
 
+export type BoosterStats = {
+	BoostStrength: number,
+	BoostDuration: number,
+	BoostCooldown: number,
+}
+
+export type ComputedCarStats = {
+	TopSpeed: number,
+	Acceleration: number,
+	Handling: number,
+	Fuel: number,
+	BoostStrength: number,
+	BoostDuration: number,
+	BoostCooldown: number,
+}
+
+export type PartVisualRecipe = {
+	ShapeStyle: string,
+	AccentNeon: boolean,
+	Material: Enum.Material,
+}
+
+export type PartDefinition = {
+	Id: string,
+	DisplayName: string,
+	Slot: Slot,
+	Rarity: Rarity,
+	Source: PartSource,
+	BaseStats: CarStats,
+	BoosterStats: BoosterStats?,
+	Visual: PartVisualRecipe,
+}
+
 export type OwnedPartRecord = {
 	Id: string,
 	Level: number,
@@ -36,6 +69,43 @@ export type PlayerProfileData = {
 	OwnedParts: { [string]: OwnedPartRecord },
 	Equipped: EquippedLoadout,
 }
+
+export type LevelUpResult = {
+	Record: OwnedPartRecord,
+	IsNew: boolean,
+	PreviousLevel: number,
+	NewLevel: number,
+	LeveledUp: boolean,
+	CopiesNeeded: number,
+	IsMaxLevel: boolean,
+}
+
+export type SpinRollResult = {
+	Slot: Slot,
+	Rarity: NormalRarity,
+	PartId: string,
+}
+
+export type BeltItemRecord = {
+	ItemId: string,
+	PartId: string,
+	Rarity: SpecialRarity,
+	Price: number,
+	SpawnTime: number,
+	Duration: number,
+}
+
+export type ErrorCode =
+	"INSUFFICIENT_COINS"
+	| "ITEM_UNAVAILABLE"
+	| "PART_NOT_OWNED"
+	| "WRONG_SLOT"
+	| "RATE_LIMITED"
+	| "IN_ACTIVE_RUN"
+	| "NOT_IN_RUN"
+	| "TOO_FAR"
+	| "QUEUE_FULL"
+	| "INVALID_PAYLOAD"
 
 local Types = {}
 
