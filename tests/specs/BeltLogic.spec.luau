@@ -82,4 +82,45 @@ describe("BeltLogic", function()
 		expect(ok2).toBe(false)
 		expect(err2).toBe("ITEM_UNAVAILABLE")
 	end)
+
+	it("deducts coins exactly once when two rich players race to buy the same belt item", function()
+		local activeItems: { [string]: Types.BeltItemRecord } = {
+			divine_1 = {
+				ItemId = "divine_1",
+				PartId = "engine_divine",
+				Rarity = "Divine",
+				Price = 50000,
+				SpawnTime = 200,
+				Duration = 30,
+			},
+		}
+
+		local coinsA = 60000
+		local coinsB = 60000
+		local winners = 0
+
+		local function tryAtomicBuy(buyerCoins: number): (boolean, number, Types.ErrorCode?)
+			local ok, reason, item = BeltLogic.EvaluatePurchase(activeItems, "divine_1", buyerCoins)
+			if not ok or item == nil then
+				return false, buyerCoins, reason
+			end
+			activeItems["divine_1"] = nil
+			winners += 1
+			return true, buyerCoins - item.Price, nil
+		end
+
+		local winA, nextA, errA = tryAtomicBuy(coinsA)
+		coinsA = nextA
+		local winB, nextB, errB = tryAtomicBuy(coinsB)
+		coinsB = nextB
+
+		expect(winners).toBe(1)
+		expect(winA).toBe(true)
+		expect(errA).toBeNil()
+		expect(coinsA).toBe(10000)
+
+		expect(winB).toBe(false)
+		expect(errB).toBe("ITEM_UNAVAILABLE")
+		expect(coinsB).toBe(60000)
+	end)
 end)

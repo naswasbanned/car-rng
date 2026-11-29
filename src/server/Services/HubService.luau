@@ -12,7 +12,7 @@ local Types = require(Shared.Types)
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 
-type PitSlot = {
+type GarageSlot = {
 	Index: number,
 	Model: Model,
 	Anchor: BasePart,
@@ -28,16 +28,16 @@ type PitSlot = {
 	CarModel: Model?,
 }
 
--- 8 vibrant F1 Team Livery accent colors for Pit_1 .. Pit_8
-local PIT_ACCENT_COLORS: { Color3 } = {
-	Color3.fromRGB(0, 119, 200), -- Racing Blue
-	Color3.fromRGB(220, 38, 38), -- Scuderia Red
-	Color3.fromRGB(0, 139, 71), -- British Racing Green
-	Color3.fromRGB(249, 115, 22), -- Papaya Orange
-	Color3.fromRGB(20, 184, 166), -- Silver Arrows Teal
-	Color3.fromRGB(236, 72, 153), -- Racing Pink
-	Color3.fromRGB(247, 209, 23), -- Motorsport Yellow
-	Color3.fromRGB(168, 85, 247), -- Apex Purple
+-- 8 vibrant livery accent colors for Garage_1 .. Garage_8
+local GARAGE_ACCENT_COLORS: { Color3 } = {
+	Color3.fromRGB(0, 119, 200),
+	Color3.fromRGB(220, 38, 38),
+	Color3.fromRGB(0, 139, 71),
+	Color3.fromRGB(249, 115, 22),
+	Color3.fromRGB(20, 184, 166),
+	Color3.fromRGB(236, 72, 153),
+	Color3.fromRGB(247, 209, 23),
+	Color3.fromRGB(168, 85, 247),
 }
 
 local UNCLAIMED_TRIM_COLOR = Color3.fromRGB(100, 116, 139)
@@ -50,11 +50,11 @@ local WORLD_FOLDER_NAME = "BuildACarWorld"
 local HubService = {}
 
 local started = false
-local beltStartCFrame = CFrame.new(0, 5.4, -48)
-local beltEndCFrame = CFrame.new(0, 5.4, 48)
+local beltStartCFrame = CFrame.new(0, 5.4, -54)
+local beltEndCFrame = CFrame.new(0, 5.4, 54)
 
-local pitSlots: { PitSlot } = {}
-local playerToPit: { [Player]: PitSlot } = {}
+local garageSlots: { GarageSlot } = {}
+local playerToGarage: { [Player]: GarageSlot } = {}
 
 local function registerCollisionGroups()
 	local groups = { "Players", "Cars", "Track", "Guardrails", "HubWorld" }
@@ -87,9 +87,8 @@ local function assignCharacterCollisionGroup(character: Model)
 	end)
 end
 
-local function findPitSignRefs(pitModel: Model): (TextLabel?, TextLabel?, UIStroke?)
-	local signParent = pitModel:FindFirstChild("RoofPodium")
-		or pitModel:FindFirstChild("PitBackWall")
+local function findGarageSignRefs(garageModel: Model): (TextLabel?, TextLabel?, UIStroke?)
+	local signParent = garageModel:FindFirstChild("RoofPodium")
 	if signParent == nil then
 		return nil, nil, nil
 	end
@@ -110,8 +109,8 @@ local function findPitSignRefs(pitModel: Model): (TextLabel?, TextLabel?, UIStro
 end
 
 local function indexPrebuiltHub()
-	table.clear(pitSlots)
-	table.clear(playerToPit)
+	table.clear(garageSlots)
+	table.clear(playerToGarage)
 
 	local world = Workspace:FindFirstChild(WORLD_FOLDER_NAME)
 	assert(world ~= nil, "Missing pre-built Workspace.BuildACarWorld (check default.project.json)")
@@ -119,14 +118,12 @@ local function indexPrebuiltHub()
 	local hubFolder = world:FindFirstChild("Hub")
 	assert(hubFolder ~= nil, "Missing pre-built Workspace.BuildACarWorld.Hub")
 
-	-- Apply HubWorld collision group to all static pre-rendered Hub geometry
 	for _, descendant in ipairs(hubFolder:GetDescendants()) do
 		if descendant:IsA("BasePart") then
 			descendant.CollisionGroup = "HubWorld"
 		end
 	end
 
-	-- Read Special Belt start/end markers
 	local beltStation = hubFolder:FindFirstChild("SpecialBeltStation")
 	if beltStation ~= nil then
 		local startMarker = beltStation:FindFirstChild("BeltStartMarker")
@@ -139,29 +136,28 @@ local function indexPrebuiltHub()
 		end
 	end
 
-	-- Discover pre-built Player Car Pits
-	local pitsFolder = hubFolder:FindFirstChild("PlayerPits")
-	if pitsFolder ~= nil then
-		for _, child in ipairs(pitsFolder:GetChildren()) do
+	local garagesFolder = hubFolder:FindFirstChild("PlayerGarages")
+	if garagesFolder ~= nil then
+		for _, child in ipairs(garagesFolder:GetChildren()) do
 			if child:IsA("Model") then
 				local anchor = child:FindFirstChild("TurntableAnchor")
 				if anchor ~= nil and anchor:IsA("BasePart") then
-					local rawIndex = child:GetAttribute("PitIndex")
-					local pitIndex = if typeof(rawIndex) == "number"
+					local rawIndex = child:GetAttribute("GarageIndex")
+					local garageIndex = if typeof(rawIndex) == "number"
 						then rawIndex
-						else (#pitSlots + 1)
-					local trimInst = child:FindFirstChild("PitTrim")
+						else (#garageSlots + 1)
+					local trimInst = child:FindFirstChild("GarageTrim")
 					local fasciaInst = child:FindFirstChild("GarageFasciaStripe")
 					local podiumInst = child:FindFirstChild("RoofPodiumStripe")
 					local lightBarInst = child:FindFirstChild("GantryLightBar")
-					local padInst = child:FindFirstChild("PitPad")
+					local padInst = child:FindFirstChild("GaragePad")
 					local promptInst = if padInst ~= nil
 						then padInst:FindFirstChildWhichIsA("ProximityPrompt")
 						else nil
-					local titleLabel, subLabel, stroke = findPitSignRefs(child)
+					local titleLabel, subLabel, stroke = findGarageSignRefs(child)
 
-					table.insert(pitSlots, {
-						Index = pitIndex,
+					table.insert(garageSlots, {
+						Index = garageIndex,
 						Model = child,
 						Anchor = anchor,
 						Trim = if trimInst ~= nil and trimInst:IsA("BasePart")
@@ -188,121 +184,120 @@ local function indexPrebuiltHub()
 		end
 	end
 
-	table.sort(pitSlots, function(a: PitSlot, b: PitSlot): boolean
+	table.sort(garageSlots, function(a: GarageSlot, b: GarageSlot): boolean
 		return a.Index < b.Index
 	end)
 end
 
-local function updatePitCar(pit: PitSlot, equipped: Types.EquippedLoadout)
-	if pit.CarModel ~= nil then
-		pit.CarModel:Destroy()
-		pit.CarModel = nil
+local function updateGarageCar(slot: GarageSlot, equipped: Types.EquippedLoadout)
+	if slot.CarModel ~= nil then
+		slot.CarModel:Destroy()
+		slot.CarModel = nil
 	end
 
 	local car = CarBuilder.BuildCarModel(equipped, {
 		Anchored = true,
 		CollisionGroup = "HubWorld",
 	})
-	car.Name = "PitCar_" .. tostring(pit.Index)
-	-- Sit cleanly above the turntable surface
-	car:PivotTo(pit.Anchor.CFrame * CFrame.new(0, 1.85, 0))
-	car.Parent = pit.Model
-	pit.CarModel = car
+	car.Name = "GarageCar_" .. tostring(slot.Index)
+	car:PivotTo(slot.Anchor.CFrame * CFrame.new(0, 1.85, 0))
+	car.Parent = slot.Model
+	slot.CarModel = car
 end
 
-local function claimPitForPlayer(player: Player, profile: Types.PlayerProfileData)
-	local existing = playerToPit[player]
+local function claimGarageForPlayer(player: Player, profile: Types.PlayerProfileData)
+	local existing = playerToGarage[player]
 	if existing ~= nil then
-		updatePitCar(existing, profile.Equipped)
+		updateGarageCar(existing, profile.Equipped)
 		return
 	end
 
-	local chosen: PitSlot? = nil
-	for _, pit in ipairs(pitSlots) do
-		if pit.Owner == nil then
-			chosen = pit
+	local chosen: GarageSlot? = nil
+	for _, slot in ipairs(garageSlots) do
+		if slot.Owner == nil then
+			chosen = slot
 			break
 		end
 	end
 
 	if chosen == nil then
-		warn("[HubService] No open Player Pit available for " .. player.Name)
+		warn("[HubService] No open Player Garage available for " .. player.Name)
 		return
 	end
 
-	local pit = chosen :: PitSlot
-	pit.Owner = player
-	playerToPit[player] = pit
-	pit.Model:SetAttribute("OwnerUserId", player.UserId)
+	local slot = chosen :: GarageSlot
+	slot.Owner = player
+	playerToGarage[player] = slot
+	slot.Model:SetAttribute("OwnerUserId", player.UserId)
 
-	local accent = PIT_ACCENT_COLORS[((pit.Index - 1) % #PIT_ACCENT_COLORS) + 1]
-	if pit.Trim ~= nil then
-		pit.Trim.Color = accent
+	local accent = GARAGE_ACCENT_COLORS[((slot.Index - 1) % #GARAGE_ACCENT_COLORS) + 1]
+	if slot.Trim ~= nil then
+		slot.Trim.Color = accent
 	end
-	if pit.FasciaStripe ~= nil then
-		pit.FasciaStripe.Color = accent
+	if slot.FasciaStripe ~= nil then
+		slot.FasciaStripe.Color = accent
 	end
-	if pit.PodiumStripe ~= nil then
-		pit.PodiumStripe.Color = accent
+	if slot.PodiumStripe ~= nil then
+		slot.PodiumStripe.Color = accent
 	end
-	if pit.LightBar ~= nil then
-		pit.LightBar.Color = accent
+	if slot.LightBar ~= nil then
+		slot.LightBar.Color = accent
 	end
-	if pit.TitleLabel ~= nil then
-		pit.TitleLabel.Text = string.upper(player.DisplayName) .. "'S F1 PIT"
-		pit.TitleLabel.TextColor3 = accent
+	if slot.TitleLabel ~= nil then
+		slot.TitleLabel.Text = string.upper(player.DisplayName) .. "'S GARAGE"
+		slot.TitleLabel.TextColor3 = accent
 	end
-	if pit.SubLabel ~= nil then
-		pit.SubLabel.Text = string.format("F1 Pit #%d • Live Car Showcase", pit.Index)
+	if slot.SubLabel ~= nil then
+		slot.SubLabel.Text = string.format("Garage #%d • Live Car Showcase", slot.Index)
 	end
-	if pit.Stroke ~= nil then
-		pit.Stroke.Color = accent
+	if slot.Stroke ~= nil then
+		slot.Stroke.Color = accent
 	end
-	if pit.Prompt ~= nil then
-		pit.Prompt.ObjectText = player.DisplayName .. "'s F1 Pit"
+	if slot.Prompt ~= nil then
+		slot.Prompt.ObjectText = player.DisplayName .. "'s Garage"
 	end
 
-	updatePitCar(pit, profile.Equipped)
+	updateGarageCar(slot, profile.Equipped)
 end
 
-local function releasePitForPlayer(player: Player)
-	local pit = playerToPit[player]
-	if pit == nil then
+local function releaseGarageForPlayer(player: Player)
+	local slot = playerToGarage[player]
+	if slot == nil then
 		return
 	end
 
-	playerToPit[player] = nil
-	pit.Owner = nil
-	pit.Model:SetAttribute("OwnerUserId", nil)
+	playerToGarage[player] = nil
+	slot.Owner = nil
+	slot.Model:SetAttribute("OwnerUserId", nil)
 
-	if pit.CarModel ~= nil then
-		pit.CarModel:Destroy()
-		pit.CarModel = nil
+	if slot.CarModel ~= nil then
+		slot.CarModel:Destroy()
+		slot.CarModel = nil
 	end
-	if pit.Trim ~= nil then
-		pit.Trim.Color = UNCLAIMED_TRIM_COLOR
+	if slot.Trim ~= nil then
+		slot.Trim.Color = UNCLAIMED_TRIM_COLOR
 	end
-	if pit.FasciaStripe ~= nil then
-		pit.FasciaStripe.Color = DEFAULT_FASCIA_COLOR
+	if slot.FasciaStripe ~= nil then
+		slot.FasciaStripe.Color = DEFAULT_FASCIA_COLOR
 	end
-	if pit.PodiumStripe ~= nil then
-		pit.PodiumStripe.Color = DEFAULT_PODIUM_COLOR
+	if slot.PodiumStripe ~= nil then
+		slot.PodiumStripe.Color = DEFAULT_PODIUM_COLOR
 	end
-	if pit.LightBar ~= nil then
-		pit.LightBar.Color = DEFAULT_PODIUM_COLOR
+	if slot.LightBar ~= nil then
+		slot.LightBar.Color = DEFAULT_PODIUM_COLOR
 	end
-	if pit.TitleLabel ~= nil then
-		pit.TitleLabel.Text = string.format("F1 PIT #%d — OPEN", pit.Index)
-		pit.TitleLabel.TextColor3 = UNCLAIMED_SIGN_COLOR
+	if slot.TitleLabel ~= nil then
+		slot.TitleLabel.Text = string.format("GARAGE #%d — OPEN", slot.Index)
+		slot.TitleLabel.TextColor3 = UNCLAIMED_SIGN_COLOR
 	end
-	if pit.SubLabel ~= nil then
-		pit.SubLabel.Text = "Auto-Claims on Join • Showcase Car"
+	if slot.SubLabel ~= nil then
+		slot.SubLabel.Text = "Auto-Claims on Join • Showcase Car"
 	end
-	if pit.Stroke ~= nil then
-		pit.Stroke.Color = UNCLAIMED_SIGN_COLOR
+	if slot.Stroke ~= nil then
+		slot.Stroke.Color = UNCLAIMED_SIGN_COLOR
 	end
-	if pit.Prompt ~= nil then
-		pit.Prompt.ObjectText = string.format("F1 Pit #%d", pit.Index)
+	if slot.Prompt ~= nil then
+		slot.Prompt.ObjectText = string.format("Garage #%d", slot.Index)
 	end
 end
 
@@ -310,9 +305,9 @@ function HubService.GetBeltEndpoints(): (CFrame, CFrame)
 	return beltStartCFrame, beltEndCFrame
 end
 
-function HubService.GetPlayerPit(player: Player): Model?
-	local pit = playerToPit[player]
-	return if pit ~= nil then pit.Model else nil
+function HubService.GetPlayerGarage(player: Player): Model?
+	local slot = playerToGarage[player]
+	return if slot ~= nil then slot.Model else nil
 end
 
 function HubService.Init()
@@ -339,20 +334,20 @@ function HubService.Start()
 	end
 
 	DataService.ProfileLoaded:Connect(function(player: Player, profile: Types.PlayerProfileData)
-		claimPitForPlayer(player, profile)
+		claimGarageForPlayer(player, profile)
 	end)
 
 	InventoryService.LoadoutChanged:Connect(
 		function(player: Player, equipped: Types.EquippedLoadout)
-			local pit = playerToPit[player]
-			if pit ~= nil then
-				updatePitCar(pit, equipped)
+			local slot = playerToGarage[player]
+			if slot ~= nil then
+				updateGarageCar(slot, equipped)
 			end
 		end
 	)
 
 	DataService.BeforeProfileEnd:Connect(function(player: Player)
-		releasePitForPlayer(player)
+		releaseGarageForPlayer(player)
 	end)
 end
 

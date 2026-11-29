@@ -31,9 +31,9 @@ local BeltConfig = {
 	Prices = prices,
 	SpawnIntervalSeconds = 6,
 	TravelDurationSeconds = 30,
-	BeltLengthStuds = 104,
+	BeltLengthStuds = 116,
 	MaxConcurrentItems = 6,
-	BuyPromptDistance = 12,
+	BuyPromptDistance = 18,
 	RateLimitSeconds = 0.25,
 }
 

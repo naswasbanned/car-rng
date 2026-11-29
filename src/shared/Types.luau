@@ -145,6 +145,32 @@ export type ToastPayload = {
 	Message: string,
 }
 
+export type BeltSnapshotPayload = {
+	Items: { BeltItemRecord },
+}
+
+export type BeltRemoveReason = "Purchased" | "Expired"
+
+export type BeltItemRemovedPayload = {
+	ItemId: string,
+	Reason: BeltRemoveReason,
+	BuyerUserId: number?,
+}
+
+export type PurchaseResultPayload = {
+	Ok: boolean,
+	Reason: ErrorCode?,
+	ItemId: string,
+	PartId: string?,
+	Price: number?,
+	IsNew: boolean?,
+	PreviousLevel: number?,
+	NewLevel: number?,
+	Copies: number?,
+	CopiesNeeded: number?,
+	IsMaxLevel: boolean?,
+}
+
 local Types = {}
 
 return table.freeze(Types)
