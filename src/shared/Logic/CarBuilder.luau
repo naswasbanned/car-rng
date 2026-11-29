@@ -1,5 +1,7 @@
 --!strict
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local PartCatalog = require(script.Parent.Parent.Catalog.PartCatalog)
 local Types = require(script.Parent.Parent.Types)
 
@@ -9,6 +11,100 @@ export type BuildCarOptions = {
 }
 
 local CarBuilder = {}
+
+local assetCacheBuilt = false
+local assetTemplates: { [string]: Instance } = {}
+
+local function getAssetTemplate(partId: string): Instance?
+	if not assetCacheBuilt then
+		assetCacheBuilt = true
+		local assetsFolder = ReplicatedStorage:FindFirstChild("CarAssets")
+		if assetsFolder ~= nil then
+			for _, desc in ipairs(assetsFolder:GetDescendants()) do
+				if
+					(desc:IsA("Model") or desc:IsA("BasePart"))
+					and PartCatalog.GetPart(desc.Name) ~= nil
+				then
+					local existing: Instance? = assetTemplates[desc.Name]
+					if existing == nil then
+						assetTemplates[desc.Name] = desc
+					end
+				end
+			end
+		end
+	end
+	return assetTemplates[partId]
+end
+
+local function styleAndAttachMeshPart(
+	part: BasePart,
+	root: BasePart?,
+	anchored: boolean,
+	collisionGroup: string?
+)
+	local nameLower = string.lower(part.Name)
+	local isGlass = string.find(nameLower, "glass", 1, true) ~= nil
+	local isGlow = string.find(nameLower, "glow", 1, true) ~= nil
+		or string.find(nameLower, "neon", 1, true) ~= nil
+
+	part.Anchored = anchored
+	part.CanCollide = false
+	part.CanTouch = false
+	part.Massless = true
+	if collisionGroup ~= nil then
+		part.CollisionGroup = collisionGroup
+	end
+
+	if isGlass then
+		part.Material = Enum.Material.Glass
+		part.Transparency = 0.35
+		part.Reflectance = 0.25
+		part.CastShadow = false
+	elseif isGlow then
+		part.Material = Enum.Material.Neon
+		part.CastShadow = false
+	else
+		part.Material = Enum.Material.SmoothPlastic
+		part.CastShadow = true
+	end
+
+	if not anchored and root ~= nil then
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = root
+		weld.Part1 = part
+		weld.Parent = part
+	end
+end
+
+local function attachAssetTemplate(
+	parentModel: Model,
+	root: BasePart?,
+	template: Instance,
+	targetCFrame: CFrame,
+	anchored: boolean,
+	collisionGroup: string?
+): Instance
+	local clone = template:Clone()
+	if clone:IsA("Model") then
+		clone:PivotTo(targetCFrame)
+		-- If an imported model's pivot was offset away from its geometry, recenter cleanly
+		local boxCFrame = clone:GetBoundingBox()
+		if (boxCFrame.Position - targetCFrame.Position).Magnitude > 8 then
+			local delta = targetCFrame.Position - boxCFrame.Position
+			clone:PivotTo(clone:GetPivot() + delta)
+		end
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				styleAndAttachMeshPart(desc, root, anchored, collisionGroup)
+			end
+		end
+	elseif clone:IsA("BasePart") then
+		clone.CFrame = targetCFrame
+		styleAndAttachMeshPart(clone, root, anchored, collisionGroup)
+	end
+	clone.Parent = parentModel
+	return clone
+end
 
 local function makePart(
 	name: string,
@@ -62,6 +158,20 @@ function CarBuilder.BuildPartPreview(partId: string): Model
 	local def = PartCatalog.GetPart(partId)
 	local model = Instance.new("Model")
 	model.Name = if def ~= nil then def.Id else "UnknownPart"
+
+	local template = getAssetTemplate(partId)
+	if template ~= nil then
+		local attached = attachAssetTemplate(model, nil, template, CFrame.new(0, 0, 0), true, nil)
+		if attached:IsA("BasePart") then
+			model.PrimaryPart = attached
+		else
+			local primary = attached:FindFirstChildWhichIsA("BasePart", true)
+			if primary ~= nil then
+				model.PrimaryPart = primary
+			end
+		end
+		return model
+	end
 
 	local color = if def ~= nil
 		then PartCatalog.GetRarityColor(def.Rarity)
@@ -187,95 +297,118 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 1. Body
 	local bodyDef = PartCatalog.GetPart(equipped.Body)
-	local bodyColor = if bodyDef ~= nil
-		then PartCatalog.GetRarityColor(bodyDef.Rarity)
-		else Color3.fromRGB(156, 163, 175)
-	local bodyMat = if bodyDef ~= nil then bodyDef.Visual.Material else Enum.Material.SmoothPlastic
+	local bodyTemplate = getAssetTemplate(equipped.Body)
+	if bodyTemplate ~= nil then
+		chassis.Transparency = 1
+		attachAssetTemplate(model, chassis, bodyTemplate, origin, anchored, collisionGroup)
+	else
+		local bodyColor = if bodyDef ~= nil
+			then PartCatalog.GetRarityColor(bodyDef.Rarity)
+			else Color3.fromRGB(156, 163, 175)
+		local bodyMat = if bodyDef ~= nil
+			then bodyDef.Visual.Material
+			else Enum.Material.SmoothPlastic
 
-	local shell = makePart(
-		"BodyShell",
-		Vector3.new(6.2, 1.5, 11.2),
-		origin * CFrame.new(0, 0.35, 0),
-		bodyColor,
-		bodyMat,
-		Enum.PartType.Block,
-		false,
-		anchored,
-		collisionGroup,
-		true
-	)
-	addVisual(model, chassis, shell, anchored)
-
-	local cabin = makePart(
-		"BodyCabin",
-		Vector3.new(4.8, 1.35, 5.2),
-		origin * CFrame.new(0, 1.65, 0.5),
-		Color3.fromRGB(30, 41, 59),
-		Enum.Material.Glass,
-		Enum.PartType.Block,
-		false,
-		anchored,
-		collisionGroup,
-		false
-	)
-	cabin.Transparency = 0.25
-	addVisual(model, chassis, cabin, anchored)
-
-	if bodyDef ~= nil and bodyDef.Visual.AccentNeon then
-		local spoiler = makePart(
-			"BodyWing",
-			Vector3.new(6.4, 0.3, 1.3),
-			origin * CFrame.new(0, 2.25, 4.9),
+		local shell = makePart(
+			"BodyShell",
+			Vector3.new(6.2, 1.5, 11.2),
+			origin * CFrame.new(0, 0.35, 0),
 			bodyColor,
-			Enum.Material.Neon,
+			bodyMat,
+			Enum.PartType.Block,
+			false,
+			anchored,
+			collisionGroup,
+			true
+		)
+		addVisual(model, chassis, shell, anchored)
+
+		local cabin = makePart(
+			"BodyCabin",
+			Vector3.new(4.8, 1.35, 5.2),
+			origin * CFrame.new(0, 1.65, 0.5),
+			Color3.fromRGB(30, 41, 59),
+			Enum.Material.Glass,
 			Enum.PartType.Block,
 			false,
 			anchored,
 			collisionGroup,
 			false
 		)
-		addVisual(model, chassis, spoiler, anchored)
+		cabin.Transparency = 0.25
+		addVisual(model, chassis, cabin, anchored)
+
+		if bodyDef ~= nil and bodyDef.Visual.AccentNeon then
+			local spoiler = makePart(
+				"BodyWing",
+				Vector3.new(6.4, 0.3, 1.3),
+				origin * CFrame.new(0, 2.25, 4.9),
+				bodyColor,
+				Enum.Material.Neon,
+				Enum.PartType.Block,
+				false,
+				anchored,
+				collisionGroup,
+				false
+			)
+			addVisual(model, chassis, spoiler, anchored)
+		end
 	end
 
 	-- 2. Engine (front hood block)
 	local engineDef = PartCatalog.GetPart(equipped.Engine)
-	local engineColor = if engineDef ~= nil
-		then PartCatalog.GetRarityColor(engineDef.Rarity)
-		else Color3.fromRGB(156, 163, 175)
-	local engineMat = if engineDef ~= nil then engineDef.Visual.Material else Enum.Material.Metal
+	local engineTemplate = getAssetTemplate(equipped.Engine)
+	if engineTemplate ~= nil then
+		attachAssetTemplate(
+			model,
+			chassis,
+			engineTemplate,
+			origin * CFrame.new(0, 1.15, -3.25),
+			anchored,
+			collisionGroup
+		)
+	else
+		local engineColor = if engineDef ~= nil
+			then PartCatalog.GetRarityColor(engineDef.Rarity)
+			else Color3.fromRGB(156, 163, 175)
+		local engineMat = if engineDef ~= nil
+			then engineDef.Visual.Material
+			else Enum.Material.Metal
 
-	local engineBlock = makePart(
-		"EngineBlock",
-		Vector3.new(2.6, 1.0, 2.8),
-		origin * CFrame.new(0, 1.35, -3.4),
-		engineColor,
-		engineMat,
-		Enum.PartType.Block,
-		false,
-		anchored,
-		collisionGroup,
-		false
-	)
-	addVisual(model, chassis, engineBlock, anchored)
-
-	if engineDef ~= nil and engineDef.Visual.AccentNeon then
-		local core = makePart(
-			"EngineCore",
-			Vector3.new(1.2, 0.45, 1.8),
-			origin * CFrame.new(0, 1.95, -3.4),
+		local engineBlock = makePart(
+			"EngineBlock",
+			Vector3.new(2.6, 1.0, 2.8),
+			origin * CFrame.new(0, 1.35, -3.4),
 			engineColor,
-			Enum.Material.Neon,
+			engineMat,
 			Enum.PartType.Block,
 			false,
 			anchored,
 			collisionGroup,
 			false
 		)
-		addVisual(model, chassis, core, anchored)
+		addVisual(model, chassis, engineBlock, anchored)
+
+		if engineDef ~= nil and engineDef.Visual.AccentNeon then
+			local core = makePart(
+				"EngineCore",
+				Vector3.new(1.2, 0.45, 1.8),
+				origin * CFrame.new(0, 1.95, -3.4),
+				engineColor,
+				Enum.Material.Neon,
+				Enum.PartType.Block,
+				false,
+				anchored,
+				collisionGroup,
+				false
+			)
+			addVisual(model, chassis, core, anchored)
+		end
 	end
 
 	-- 3. Suspension (4 corner struts)
 	local suspDef = PartCatalog.GetPart(equipped.Suspension)
+	local suspTemplate = getAssetTemplate(equipped.Suspension)
 	local suspColor = if suspDef ~= nil
 		then PartCatalog.GetRarityColor(suspDef.Rarity)
 		else Color3.fromRGB(156, 163, 175)
@@ -289,23 +422,37 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 	}
 
 	for _, entry in ipairs(wheelOffsets) do
-		local strut = makePart(
-			"Strut" .. entry.Name,
-			Vector3.new(0.45, 1.15, 0.45),
-			origin * CFrame.new(entry.Offset.X * 0.82, 0.05, entry.Offset.Z),
-			suspColor,
-			suspMat,
-			Enum.PartType.Block,
-			false,
-			anchored,
-			collisionGroup,
-			false
-		)
-		addVisual(model, chassis, strut, anchored)
+		local strutPos = origin * CFrame.new(entry.Offset.X * 0.82, 0.05, entry.Offset.Z)
+		if suspTemplate ~= nil then
+			local mirrorYaw = if entry.Offset.X < 0 then math.pi else 0
+			attachAssetTemplate(
+				model,
+				chassis,
+				suspTemplate,
+				strutPos * CFrame.Angles(0, mirrorYaw, 0),
+				anchored,
+				collisionGroup
+			)
+		else
+			local strut = makePart(
+				"Strut" .. entry.Name,
+				Vector3.new(0.45, 1.15, 0.45),
+				strutPos,
+				suspColor,
+				suspMat,
+				Enum.PartType.Block,
+				false,
+				anchored,
+				collisionGroup,
+				false
+			)
+			addVisual(model, chassis, strut, anchored)
+		end
 	end
 
-	-- 4. Wheels (4 cylinders)
+	-- 4. Wheels (4 corners)
 	local wheelDef = PartCatalog.GetPart(equipped.Wheels)
+	local wheelTemplate = getAssetTemplate(equipped.Wheels)
 	local wheelColor = if wheelDef ~= nil
 		then PartCatalog.GetRarityColor(wheelDef.Rarity)
 		else Color3.fromRGB(156, 163, 175)
@@ -314,45 +461,71 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 		else Enum.Material.SmoothPlastic
 
 	for _, entry in ipairs(wheelOffsets) do
-		local wheel = makePart(
-			"Wheel" .. entry.Name,
-			Vector3.new(1.2, 2.4, 2.4),
-			origin * CFrame.new(entry.Offset),
-			wheelColor,
-			wheelMat,
-			Enum.PartType.Cylinder,
-			false,
-			anchored,
-			collisionGroup,
-			false
-		)
-		addVisual(model, chassis, wheel, anchored)
+		if wheelTemplate ~= nil then
+			local flipYaw = if entry.Offset.X < 0 then math.pi else 0
+			attachAssetTemplate(
+				model,
+				chassis,
+				wheelTemplate,
+				origin * CFrame.new(entry.Offset) * CFrame.Angles(0, flipYaw, 0),
+				anchored,
+				collisionGroup
+			)
+		else
+			local wheel = makePart(
+				"Wheel" .. entry.Name,
+				Vector3.new(1.2, 2.4, 2.4),
+				origin * CFrame.new(entry.Offset),
+				wheelColor,
+				wheelMat,
+				Enum.PartType.Cylinder,
+				false,
+				anchored,
+				collisionGroup,
+				false
+			)
+			addVisual(model, chassis, wheel, anchored)
+		end
 	end
 
-	-- 5. Booster (twin rear thrusters)
+	-- 5. Booster (rear thrusters)
 	local boosterDef = PartCatalog.GetPart(equipped.Booster)
-	local boosterColor = if boosterDef ~= nil
-		then PartCatalog.GetRarityColor(boosterDef.Rarity)
-		else Color3.fromRGB(156, 163, 175)
-	local boosterMat = if boosterDef ~= nil then boosterDef.Visual.Material else Enum.Material.Metal
-
-	local nozzleOffsets = { -1.35, 1.35 }
-	for i, xOff in ipairs(nozzleOffsets) do
-		local nozzle = makePart(
-			"BoosterNozzle" .. tostring(i),
-			Vector3.new(1.7, 1.15, 1.15),
-			origin * CFrame.new(xOff, 0.55, 5.95) * CFrame.Angles(0, math.rad(90), 0),
-			boosterColor,
-			if boosterDef ~= nil and boosterDef.Visual.AccentNeon
-				then Enum.Material.Neon
-				else boosterMat,
-			Enum.PartType.Cylinder,
-			false,
+	local boosterTemplate = getAssetTemplate(equipped.Booster)
+	if boosterTemplate ~= nil then
+		attachAssetTemplate(
+			model,
+			chassis,
+			boosterTemplate,
+			origin * CFrame.new(0, 0.55, 5.75),
 			anchored,
-			collisionGroup,
-			false
+			collisionGroup
 		)
-		addVisual(model, chassis, nozzle, anchored)
+	else
+		local boosterColor = if boosterDef ~= nil
+			then PartCatalog.GetRarityColor(boosterDef.Rarity)
+			else Color3.fromRGB(156, 163, 175)
+		local boosterMat = if boosterDef ~= nil
+			then boosterDef.Visual.Material
+			else Enum.Material.Metal
+
+		local nozzleOffsets = { -1.35, 1.35 }
+		for i, xOff in ipairs(nozzleOffsets) do
+			local nozzle = makePart(
+				"BoosterNozzle" .. tostring(i),
+				Vector3.new(1.7, 1.15, 1.15),
+				origin * CFrame.new(xOff, 0.55, 5.95) * CFrame.Angles(0, math.rad(90), 0),
+				boosterColor,
+				if boosterDef ~= nil and boosterDef.Visual.AccentNeon
+					then Enum.Material.Neon
+					else boosterMat,
+				Enum.PartType.Cylinder,
+				false,
+				anchored,
+				collisionGroup,
+				false
+			)
+			addVisual(model, chassis, nozzle, anchored)
+		end
 	end
 
 	return model
