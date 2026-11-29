@@ -1,0 +1,15 @@
+# Build & generated artifacts
+build.rbxl
+build.rbxl.lock
+sourcemap.json
+globalTypes.d.luau
+*.rbxlx
+
+# Wally managed directories (wally.lock stays tracked)
+Packages/
+ServerPackages/
+DevPackages/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
