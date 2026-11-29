@@ -77,6 +77,13 @@ local function addDistanceMarker(parent: Instance, origin: Vector3, zDist: numbe
 		parent
 	)
 
+	local archLight = Instance.new("PointLight")
+	archLight.Color = Color3.fromRGB(120, 210, 255)
+	archLight.Brightness = 1.6
+	archLight.Range = 36
+	archLight.Shadows = false
+	archLight.Parent = banner
+
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "DistanceSign"
 	billboard.Size = UDim2.fromOffset(180, 56)
@@ -118,15 +125,37 @@ local function buildDistanceTrack(tracksFolder: Folder)
 		local zCenter = origin.Z + zStart + CHUNK_LENGTH * 0.5
 		local isAlt = (i % 2) == 0
 
-		-- Main road chunk
+		-- Main asphalt road chunk
 		makeTrackPart(
 			"RoadChunk_" .. tostring(i),
 			Vector3.new(DISTANCE_TRACK_WIDTH, 2, CHUNK_LENGTH),
 			CFrame.new(origin.X, origin.Y - 1, zCenter),
-			if isAlt then Color3.fromRGB(48, 53, 60) else Color3.fromRGB(55, 61, 69),
-			Enum.Material.SmoothPlastic,
+			if isAlt then Color3.fromRGB(40, 44, 52) else Color3.fromRGB(46, 51, 60),
+			Enum.Material.Asphalt,
 			"Track",
 			true,
+			folder
+		)
+
+		-- Crisp white shoulder limit lines
+		makeTrackPart(
+			"EdgeLeft_" .. tostring(i),
+			Vector3.new(0.8, 0.1, CHUNK_LENGTH),
+			CFrame.new(origin.X - DISTANCE_TRACK_WIDTH * 0.5 + 1.5, origin.Y + 0.05, zCenter),
+			Color3.fromRGB(238, 242, 248),
+			Enum.Material.SmoothPlastic,
+			"Track",
+			false,
+			folder
+		)
+		makeTrackPart(
+			"EdgeRight_" .. tostring(i),
+			Vector3.new(0.8, 0.1, CHUNK_LENGTH),
+			CFrame.new(origin.X + DISTANCE_TRACK_WIDTH * 0.5 - 1.5, origin.Y + 0.05, zCenter),
+			Color3.fromRGB(238, 242, 248),
+			Enum.Material.SmoothPlastic,
+			"Track",
+			false,
 			folder
 		)
 
@@ -142,16 +171,16 @@ local function buildDistanceTrack(tracksFolder: Folder)
 			folder
 		)
 
-		-- Left & Right low-friction guardrails
+		-- Left & Right concrete FIA guardrails
 		local railColor = if isAlt
-			then Color3.fromRGB(220, 38, 38)
-			else Color3.fromRGB(246, 248, 250)
+			then Color3.fromRGB(216, 38, 44)
+			else Color3.fromRGB(238, 242, 248)
 		makeTrackPart(
 			"RailLeft_" .. tostring(i),
 			Vector3.new(2.5, 6, CHUNK_LENGTH),
 			CFrame.new(origin.X - DISTANCE_TRACK_WIDTH * 0.5 - 1.25, origin.Y + 3, zCenter),
 			railColor,
-			Enum.Material.SmoothPlastic,
+			Enum.Material.Concrete,
 			"Guardrails",
 			true,
 			folder
@@ -161,14 +190,14 @@ local function buildDistanceTrack(tracksFolder: Folder)
 			Vector3.new(2.5, 6, CHUNK_LENGTH),
 			CFrame.new(origin.X + DISTANCE_TRACK_WIDTH * 0.5 + 1.25, origin.Y + 3, zCenter),
 			railColor,
-			Enum.Material.SmoothPlastic,
+			Enum.Material.Concrete,
 			"Guardrails",
 			true,
 			folder
 		)
 	end
 
-	-- Start Line stripe
+	-- Start Line stripe & Launch Gantry Arch
 	makeTrackPart(
 		"StartLine",
 		Vector3.new(DISTANCE_TRACK_WIDTH, 0.15, 4),
@@ -179,6 +208,50 @@ local function buildDistanceTrack(tracksFolder: Folder)
 		false,
 		folder
 	)
+	makeTrackPart(
+		"StartGantryLeft",
+		Vector3.new(2.4, 16, 2.4),
+		CFrame.new(
+			origin.X - DISTANCE_TRACK_WIDTH * 0.5 - 1.2,
+			origin.Y + 8,
+			origin.Z + START_Z_OFFSET
+		),
+		Color3.fromRGB(36, 42, 52),
+		Enum.Material.Metal,
+		"Guardrails",
+		false,
+		folder
+	)
+	makeTrackPart(
+		"StartGantryRight",
+		Vector3.new(2.4, 16, 2.4),
+		CFrame.new(
+			origin.X + DISTANCE_TRACK_WIDTH * 0.5 + 1.2,
+			origin.Y + 8,
+			origin.Z + START_Z_OFFSET
+		),
+		Color3.fromRGB(36, 42, 52),
+		Enum.Material.Metal,
+		"Guardrails",
+		false,
+		folder
+	)
+	local startBeam = makeTrackPart(
+		"StartGantryTop",
+		Vector3.new(DISTANCE_TRACK_WIDTH + 5, 2.8, 2.6),
+		CFrame.new(origin.X, origin.Y + 16, origin.Z + START_Z_OFFSET),
+		Color3.fromRGB(34, 197, 94),
+		Enum.Material.Neon,
+		"Guardrails",
+		false,
+		folder
+	)
+	local startLight = Instance.new("PointLight")
+	startLight.Color = Color3.fromRGB(130, 255, 175)
+	startLight.Brightness = 2.0
+	startLight.Range = 42
+	startLight.Shadows = false
+	startLight.Parent = startBeam
 
 	-- Mild bump strips every BumpIntervalStuds (tests Suspension stat)
 	local bumpStep = math.max(100, DistanceConfig.BumpIntervalStuds)
@@ -189,7 +262,7 @@ local function buildDistanceTrack(tracksFolder: Folder)
 			Vector3.new(DISTANCE_TRACK_WIDTH - 4, 0.55, 6),
 			CFrame.new(origin.X, origin.Y + 0.25, origin.Z + START_Z_OFFSET + zBump),
 			Color3.fromRGB(245, 158, 11),
-			Enum.Material.SmoothPlastic,
+			Enum.Material.DiamondPlate,
 			"Track",
 			true,
 			folder
