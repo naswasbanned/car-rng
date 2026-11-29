@@ -1,0 +1,3888 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "Hub",
+      "ClassName": "Folder",
+      "Children": [
+        {
+          "Name": "PlazaFloor",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              180,
+              2,
+              180
+            ],
+            "Color": {
+              "Color3": [
+                0.1765,
+                0.2157,
+                0.2824
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              0,
+              -1,
+              0
+            ]
+          }
+        },
+        {
+          "Name": "CenterRing",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              30,
+              0.2,
+              30
+            ],
+            "Color": {
+              "Color3": [
+                0.2784,
+                0.3333,
+                0.4118
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              0,
+              0.1,
+              0
+            ]
+          }
+        },
+        {
+          "Name": "CurbNorth",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              182,
+              2.5,
+              2
+            ],
+            "Color": {
+              "Color3": [
+                0.1176,
+                0.1608,
+                0.2314
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              0,
+              1.25,
+              -90
+            ]
+          }
+        },
+        {
+          "Name": "CurbSouth",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              182,
+              2.5,
+              2
+            ],
+            "Color": {
+              "Color3": [
+                0.1176,
+                0.1608,
+                0.2314
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              0,
+              1.25,
+              90
+            ]
+          }
+        },
+        {
+          "Name": "CurbWest",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              2,
+              2.5,
+              182
+            ],
+            "Color": {
+              "Color3": [
+                0.1176,
+                0.1608,
+                0.2314
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              -90,
+              1.25,
+              0
+            ]
+          }
+        },
+        {
+          "Name": "CurbEast",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              2,
+              2.5,
+              182
+            ],
+            "Color": {
+              "Color3": [
+                0.1176,
+                0.1608,
+                0.2314
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "Position": [
+              90,
+              1.25,
+              0
+            ]
+          }
+        },
+        {
+          "Name": "HubSpawn",
+          "ClassName": "SpawnLocation",
+          "Properties": {
+            "Size": [
+              10,
+              0.4,
+              10
+            ],
+            "Position": [
+              0,
+              0.25,
+              0
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "CastShadow": false,
+            "Neutral": true,
+            "Duration": 0,
+            "Color": {
+              "Color3": [
+                0.2196,
+                0.7412,
+                0.9725
+              ]
+            },
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth"
+          }
+        },
+        {
+          "Name": "SpinStation",
+          "ClassName": "Model",
+          "Children": [
+            {
+              "Name": "SpinStationPad",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  20,
+                  1,
+                  20
+                ],
+                "Color": {
+                  "Color3": [
+                    0.0863,
+                    0.6392,
+                    0.2902
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  -46,
+                  0.5,
+                  -56
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "SpinStationPrompt",
+                  "ClassName": "ProximityPrompt",
+                  "Attributes": {
+                    "StationType": {
+                      "String": "Spin"
+                    }
+                  },
+                  "Properties": {
+                    "ActionText": "Spin Wheel",
+                    "ObjectText": "Free Spin Station",
+                    "HoldDuration": 0,
+                    "MaxActivationDistance": 14,
+                    "RequiresLineOfSight": false,
+                    "KeyboardKeyCode": "E",
+                    "GamepadKeyCode": "ButtonX"
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "SpinWheelDisplay",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  10,
+                  10,
+                  1.5
+                ],
+                "Color": {
+                  "Color3": [
+                    0.1176,
+                    0.1608,
+                    0.2314
+                  ]
+                },
+                "Material": "Metal",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  -46,
+                  7.5,
+                  -61
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "StationSign",
+                  "ClassName": "BillboardGui",
+                  "Properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0,
+                          260
+                        ],
+                        [
+                          0,
+                          74
+                        ]
+                      ]
+                    },
+                    "StudsOffset": [
+                      0,
+                      7.5,
+                      0
+                    ],
+                    "AlwaysOnTop": false,
+                    "MaxDistance": 150
+                  },
+                  "Children": [
+                    {
+                      "Name": "Background",
+                      "ClassName": "Frame",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              0
+                            ]
+                          ]
+                        },
+                        "BackgroundColor3": {
+                          "Color3": [
+                            0.0706,
+                            0.0941,
+                            0.149
+                          ]
+                        },
+                        "BackgroundTransparency": 0.12
+                      },
+                      "Children": [
+                        {
+                          "Name": "Corner",
+                          "ClassName": "UICorner",
+                          "Properties": {
+                            "CornerRadius": {
+                              "UDim": [
+                                0,
+                                12
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Name": "Stroke",
+                          "ClassName": "UIStroke",
+                          "Properties": {
+                            "Color": {
+                              "Color3": [
+                                0.2902,
+                                0.8706,
+                                0.502
+                              ]
+                            },
+                            "Thickness": 3
+                          }
+                        },
+                        {
+                          "Name": "TitleLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.58,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0,
+                                  4
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "FredokaOne",
+                            "Text": "FREE SPIN WHEEL",
+                            "TextColor3": {
+                              "Color3": [
+                                0.2902,
+                                0.8706,
+                                0.502
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        },
+                        {
+                          "Name": "SubLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.36,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0.6,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "GothamBold",
+                            "Text": "Unlimited \u2022 Powered by Luck",
+                            "TextColor3": {
+                              "Color3": [
+                                0.8863,
+                                0.9098,
+                                0.9412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Name": "WheelSlice_Common",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2.2,
+                  3.6,
+                  1.8
+                ],
+                "Color": {
+                  "Color3": [
+                    0.6118,
+                    0.6392,
+                    0.6863
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -43.4,
+                      7.5,
+                      -60.8
+                    ],
+                    "orientation": [
+                      [
+                        1.0,
+                        -0.0,
+                        0
+                      ],
+                      [
+                        0.0,
+                        1.0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Name": "WheelSlice_Uncommon",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2.2,
+                  3.6,
+                  1.8
+                ],
+                "Color": {
+                  "Color3": [
+                    0.1333,
+                    0.7725,
+                    0.3686
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -45.196555814625135,
+                      9.9727469423674,
+                      -60.8
+                    ],
+                    "orientation": [
+                      [
+                        0.309017,
+                        -0.951057,
+                        0
+                      ],
+                      [
+                        0.951057,
+                        0.309017,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Name": "WheelSlice_Rare",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2.2,
+                  3.6,
+                  1.8
+                ],
+                "Color": {
+                  "Color3": [
+                    0.2314,
+                    0.5098,
+                    0.9647
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -48.10344418537486,
+                      9.02824165596043,
+                      -60.8
+                    ],
+                    "orientation": [
+                      [
+                        -0.809017,
+                        -0.587785,
+                        0
+                      ],
+                      [
+                        0.587785,
+                        -0.809017,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Name": "WheelSlice_Epic",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2.2,
+                  3.6,
+                  1.8
+                ],
+                "Color": {
+                  "Color3": [
+                    0.6588,
+                    0.3333,
+                    0.9686
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -48.10344418537486,
+                      5.97175834403957,
+                      -60.8
+                    ],
+                    "orientation": [
+                      [
+                        -0.809017,
+                        0.587785,
+                        0
+                      ],
+                      [
+                        -0.587785,
+                        -0.809017,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Name": "WheelSlice_Legendary",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2.2,
+                  3.6,
+                  1.8
+                ],
+                "Color": {
+                  "Color3": [
+                    0.9608,
+                    0.6196,
+                    0.0431
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -45.196555814625135,
+                      5.027253057632601,
+                      -60.8
+                    ],
+                    "orientation": [
+                      [
+                        0.309017,
+                        0.951057,
+                        0
+                      ],
+                      [
+                        -0.951057,
+                        0.309017,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SpecialBeltStation",
+          "ClassName": "Model",
+          "Children": [
+            {
+              "Name": "SpecialBeltDeck",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  75,
+                  1.2,
+                  10
+                ],
+                "Color": {
+                  "Color3": [
+                    0.1176,
+                    0.1608,
+                    0.2314
+                  ]
+                },
+                "Material": "Metal",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  34,
+                  2.2,
+                  -56
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "StationSign",
+                  "ClassName": "BillboardGui",
+                  "Properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0,
+                          260
+                        ],
+                        [
+                          0,
+                          74
+                        ]
+                      ]
+                    },
+                    "StudsOffset": [
+                      0,
+                      8.0,
+                      0
+                    ],
+                    "AlwaysOnTop": false,
+                    "MaxDistance": 150
+                  },
+                  "Children": [
+                    {
+                      "Name": "Background",
+                      "ClassName": "Frame",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              0
+                            ]
+                          ]
+                        },
+                        "BackgroundColor3": {
+                          "Color3": [
+                            0.0706,
+                            0.0941,
+                            0.149
+                          ]
+                        },
+                        "BackgroundTransparency": 0.12
+                      },
+                      "Children": [
+                        {
+                          "Name": "Corner",
+                          "ClassName": "UICorner",
+                          "Properties": {
+                            "CornerRadius": {
+                              "UDim": [
+                                0,
+                                12
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Name": "Stroke",
+                          "ClassName": "UIStroke",
+                          "Properties": {
+                            "Color": {
+                              "Color3": [
+                                0.1333,
+                                0.8275,
+                                0.9333
+                              ]
+                            },
+                            "Thickness": 3
+                          }
+                        },
+                        {
+                          "Name": "TitleLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.58,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0,
+                                  4
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "FredokaOne",
+                            "Text": "SPECIAL PART BELT",
+                            "TextColor3": {
+                              "Color3": [
+                                0.1333,
+                                0.8275,
+                                0.9333
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        },
+                        {
+                          "Name": "SubLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.36,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0.6,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "GothamBold",
+                            "Text": "Special \u2022 Mythic \u2022 Divine (Coins)",
+                            "TextColor3": {
+                              "Color3": [
+                                0.8863,
+                                0.9098,
+                                0.9412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Name": "SpecialBeltStripe",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  73,
+                  0.2,
+                  2.2
+                ],
+                "Color": {
+                  "Color3": [
+                    0.0235,
+                    0.7137,
+                    0.8314
+                  ]
+                },
+                "Material": "Neon",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  34,
+                  2.9000000000000004,
+                  -56
+                ]
+              }
+            },
+            {
+              "Name": "BeltStartMarker",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  1,
+                  1,
+                  1
+                ],
+                "Color": {
+                  "Color3": [
+                    0.0235,
+                    0.7137,
+                    0.8314
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  -1.5,
+                  4.7,
+                  -56
+                ],
+                "Transparency": 1.0
+              }
+            },
+            {
+              "Name": "BeltEndMarker",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  1,
+                  1,
+                  1
+                ],
+                "Color": {
+                  "Color3": [
+                    0.9569,
+                    0.2471,
+                    0.3686
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": false,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  69.5,
+                  4.7,
+                  -56
+                ],
+                "Transparency": 1.0
+              }
+            },
+            {
+              "Name": "BeltArchStart",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2,
+                  8,
+                  11
+                ],
+                "Color": {
+                  "Color3": [
+                    0.0235,
+                    0.7137,
+                    0.8314
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  -3.5,
+                  5.0,
+                  -56
+                ]
+              }
+            },
+            {
+              "Name": "BeltArchEnd",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  2,
+                  8,
+                  11
+                ],
+                "Color": {
+                  "Color3": [
+                    0.9569,
+                    0.2471,
+                    0.3686
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  71.5,
+                  5.0,
+                  -56
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "Name": "GarageStation",
+          "ClassName": "Model",
+          "Children": [
+            {
+              "Name": "GarageStationPad",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  22,
+                  1,
+                  22
+                ],
+                "Color": {
+                  "Color3": [
+                    0.2314,
+                    0.5098,
+                    0.9647
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  -36,
+                  0.5,
+                  58
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "StationSign",
+                  "ClassName": "BillboardGui",
+                  "Properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0,
+                          260
+                        ],
+                        [
+                          0,
+                          74
+                        ]
+                      ]
+                    },
+                    "StudsOffset": [
+                      0,
+                      8.5,
+                      0
+                    ],
+                    "AlwaysOnTop": false,
+                    "MaxDistance": 150
+                  },
+                  "Children": [
+                    {
+                      "Name": "Background",
+                      "ClassName": "Frame",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              0
+                            ]
+                          ]
+                        },
+                        "BackgroundColor3": {
+                          "Color3": [
+                            0.0706,
+                            0.0941,
+                            0.149
+                          ]
+                        },
+                        "BackgroundTransparency": 0.12
+                      },
+                      "Children": [
+                        {
+                          "Name": "Corner",
+                          "ClassName": "UICorner",
+                          "Properties": {
+                            "CornerRadius": {
+                              "UDim": [
+                                0,
+                                12
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Name": "Stroke",
+                          "ClassName": "UIStroke",
+                          "Properties": {
+                            "Color": {
+                              "Color3": [
+                                0.3765,
+                                0.6471,
+                                0.9804
+                              ]
+                            },
+                            "Thickness": 3
+                          }
+                        },
+                        {
+                          "Name": "TitleLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.58,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0,
+                                  4
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "FredokaOne",
+                            "Text": "CAR GARAGE",
+                            "TextColor3": {
+                              "Color3": [
+                                0.3765,
+                                0.6471,
+                                0.9804
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        },
+                        {
+                          "Name": "SubLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.36,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0.6,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "GothamBold",
+                            "Text": "Build 5 Slots \u2022 View Live Stats",
+                            "TextColor3": {
+                              "Color3": [
+                                0.8863,
+                                0.9098,
+                                0.9412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "GarageStationPrompt",
+                  "ClassName": "ProximityPrompt",
+                  "Attributes": {
+                    "StationType": {
+                      "String": "Garage"
+                    }
+                  },
+                  "Properties": {
+                    "ActionText": "Open Garage",
+                    "ObjectText": "Car Garage",
+                    "HoldDuration": 0,
+                    "MaxActivationDistance": 14,
+                    "RequiresLineOfSight": false,
+                    "KeyboardKeyCode": "E",
+                    "GamepadKeyCode": "ButtonX"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "TrackEntrances",
+          "ClassName": "Model",
+          "Children": [
+            {
+              "Name": "DistanceTestPad",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  20,
+                  1,
+                  18
+                ],
+                "Color": {
+                  "Color3": [
+                    0.0549,
+                    0.6471,
+                    0.9137
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  12,
+                  0.5,
+                  58
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "StationSign",
+                  "ClassName": "BillboardGui",
+                  "Properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0,
+                          260
+                        ],
+                        [
+                          0,
+                          74
+                        ]
+                      ]
+                    },
+                    "StudsOffset": [
+                      0,
+                      8.0,
+                      0
+                    ],
+                    "AlwaysOnTop": false,
+                    "MaxDistance": 150
+                  },
+                  "Children": [
+                    {
+                      "Name": "Background",
+                      "ClassName": "Frame",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              0
+                            ]
+                          ]
+                        },
+                        "BackgroundColor3": {
+                          "Color3": [
+                            0.0706,
+                            0.0941,
+                            0.149
+                          ]
+                        },
+                        "BackgroundTransparency": 0.12
+                      },
+                      "Children": [
+                        {
+                          "Name": "Corner",
+                          "ClassName": "UICorner",
+                          "Properties": {
+                            "CornerRadius": {
+                              "UDim": [
+                                0,
+                                12
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Name": "Stroke",
+                          "ClassName": "UIStroke",
+                          "Properties": {
+                            "Color": {
+                              "Color3": [
+                                0.2196,
+                                0.7412,
+                                0.9725
+                              ]
+                            },
+                            "Thickness": 3
+                          }
+                        },
+                        {
+                          "Name": "TitleLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.58,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0,
+                                  4
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "FredokaOne",
+                            "Text": "DISTANCE TEST",
+                            "TextColor3": {
+                              "Color3": [
+                                0.2196,
+                                0.7412,
+                                0.9725
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        },
+                        {
+                          "Name": "SubLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.36,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0.6,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "GothamBold",
+                            "Text": "Solo Auto-Run \u2022 Beat Best for Luck",
+                            "TextColor3": {
+                              "Color3": [
+                                0.8863,
+                                0.9098,
+                                0.9412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "DistanceTestPrompt",
+                  "ClassName": "ProximityPrompt",
+                  "Attributes": {
+                    "StationType": {
+                      "String": "DistanceTest"
+                    }
+                  },
+                  "Properties": {
+                    "ActionText": "Start Test",
+                    "ObjectText": "Distance Test (Solo)",
+                    "HoldDuration": 0,
+                    "MaxActivationDistance": 14,
+                    "RequiresLineOfSight": false,
+                    "KeyboardKeyCode": "E",
+                    "GamepadKeyCode": "ButtonX"
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "VersusRacePad",
+              "ClassName": "Part",
+              "Properties": {
+                "Size": [
+                  22,
+                  1,
+                  18
+                ],
+                "Color": {
+                  "Color3": [
+                    0.9608,
+                    0.6196,
+                    0.0431
+                  ]
+                },
+                "Material": "SmoothPlastic",
+                "Anchored": true,
+                "CanCollide": true,
+                "CastShadow": false,
+                "TopSurface": "Smooth",
+                "BottomSurface": "Smooth",
+                "Position": [
+                  44,
+                  0.5,
+                  58
+                ]
+              },
+              "Children": [
+                {
+                  "Name": "StationSign",
+                  "ClassName": "BillboardGui",
+                  "Properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0,
+                          260
+                        ],
+                        [
+                          0,
+                          74
+                        ]
+                      ]
+                    },
+                    "StudsOffset": [
+                      0,
+                      8.0,
+                      0
+                    ],
+                    "AlwaysOnTop": false,
+                    "MaxDistance": 150
+                  },
+                  "Children": [
+                    {
+                      "Name": "Background",
+                      "ClassName": "Frame",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              0
+                            ]
+                          ]
+                        },
+                        "BackgroundColor3": {
+                          "Color3": [
+                            0.0706,
+                            0.0941,
+                            0.149
+                          ]
+                        },
+                        "BackgroundTransparency": 0.12
+                      },
+                      "Children": [
+                        {
+                          "Name": "Corner",
+                          "ClassName": "UICorner",
+                          "Properties": {
+                            "CornerRadius": {
+                              "UDim": [
+                                0,
+                                12
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Name": "Stroke",
+                          "ClassName": "UIStroke",
+                          "Properties": {
+                            "Color": {
+                              "Color3": [
+                                0.9843,
+                                0.749,
+                                0.1412
+                              ]
+                            },
+                            "Thickness": 3
+                          }
+                        },
+                        {
+                          "Name": "TitleLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.58,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0,
+                                  4
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "FredokaOne",
+                            "Text": "VERSUS RACE",
+                            "TextColor3": {
+                              "Color3": [
+                                0.9843,
+                                0.749,
+                                0.1412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        },
+                        {
+                          "Name": "SubLabel",
+                          "ClassName": "TextLabel",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  -12
+                                ],
+                                [
+                                  0.36,
+                                  0
+                                ]
+                              ]
+                            },
+                            "Position": {
+                              "UDim2": [
+                                [
+                                  0,
+                                  6
+                                ],
+                                [
+                                  0.6,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundTransparency": 1,
+                            "Font": "GothamBold",
+                            "Text": "2-4 Players \u2022 Win Coins & Luck",
+                            "TextColor3": {
+                              "Color3": [
+                                0.8863,
+                                0.9098,
+                                0.9412
+                              ]
+                            },
+                            "TextScaled": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "RaceQueuePrompt",
+                  "ClassName": "ProximityPrompt",
+                  "Attributes": {
+                    "StationType": {
+                      "String": "RaceQueue"
+                    }
+                  },
+                  "Properties": {
+                    "ActionText": "Join / Leave Queue",
+                    "ObjectText": "Versus Race Queue",
+                    "HoldDuration": 0,
+                    "MaxActivationDistance": 14,
+                    "RequiresLineOfSight": false,
+                    "KeyboardKeyCode": "E",
+                    "GamepadKeyCode": "ButtonX"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "PlayerPits",
+          "ClassName": "Folder",
+          "Children": [
+            {
+              "Name": "Pit_1",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 1
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.4,
+                      -26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_1",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #1",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.15,
+                      -26
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -68,
+                          1.0,
+                          -26
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            -1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -76.5,
+                      4.4,
+                      -26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #1 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -69.02,
+                      8.7,
+                      -26
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Pit_2",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 2
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.4,
+                      0
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_2",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #2",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.15,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -68,
+                          1.0,
+                          0
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            -1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -76.5,
+                      4.4,
+                      0
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #2 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -69.02,
+                      8.7,
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Pit_3",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 3
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.4,
+                      26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_3",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #3",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -68,
+                      0.15,
+                      26
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          -68,
+                          1.0,
+                          26
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            -1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -76.5,
+                      4.4,
+                      26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #3 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      -69.02,
+                      8.7,
+                      26
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Pit_4",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 4
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.4,
+                      -26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_4",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #4",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.15,
+                      -26
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          68,
+                          1.0,
+                          -26
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            -1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      76.5,
+                      4.4,
+                      -26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #4 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      69.02,
+                      8.7,
+                      -26
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Pit_5",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 5
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.4,
+                      0
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_5",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #5",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.15,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          68,
+                          1.0,
+                          0
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            -1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      76.5,
+                      4.4,
+                      0
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #5 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      69.02,
+                      8.7,
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "Name": "Pit_6",
+              "ClassName": "Model",
+              "Attributes": {
+                "PitIndex": {
+                  "Int32": 6
+                }
+              },
+              "Children": [
+                {
+                  "Name": "PitPad",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18,
+                      0.8,
+                      20
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1176,
+                        0.1608,
+                        0.2314
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.4,
+                      26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "PitPrompt_6",
+                      "ClassName": "ProximityPrompt",
+                      "Attributes": {
+                        "StationType": {
+                          "String": "Garage"
+                        }
+                      },
+                      "Properties": {
+                        "ActionText": "Open Garage",
+                        "ObjectText": "Car Pit #6",
+                        "HoldDuration": 0,
+                        "MaxActivationDistance": 14,
+                        "RequiresLineOfSight": false,
+                        "KeyboardKeyCode": "E",
+                        "GamepadKeyCode": "ButtonX"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitTrim",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      18.6,
+                      0.25,
+                      20.6
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.3922,
+                        0.4549,
+                        0.5451
+                      ]
+                    },
+                    "Material": "Neon",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      68,
+                      0.15,
+                      26
+                    ]
+                  }
+                },
+                {
+                  "Name": "TurntableAnchor",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      8,
+                      0.3,
+                      14
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.2,
+                        0.2549,
+                        0.3333
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "CFrame": {
+                      "CFrame": {
+                        "position": [
+                          68,
+                          1.0,
+                          26
+                        ],
+                        "orientation": [
+                          [
+                            0.0,
+                            0,
+                            1.0
+                          ],
+                          [
+                            0,
+                            1,
+                            0
+                          ],
+                          [
+                            -1.0,
+                            0,
+                            0.0
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "Name": "PitBackWall",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      1.2,
+                      8,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.1333,
+                        0.1843,
+                        0.2902
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": true,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      76.5,
+                      4.4,
+                      26
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "StationSign",
+                      "ClassName": "BillboardGui",
+                      "Properties": {
+                        "Size": {
+                          "UDim2": [
+                            [
+                              0,
+                              220
+                            ],
+                            [
+                              0,
+                              64
+                            ]
+                          ]
+                        },
+                        "StudsOffset": [
+                          0,
+                          6.5,
+                          0
+                        ],
+                        "AlwaysOnTop": false,
+                        "MaxDistance": 150
+                      },
+                      "Children": [
+                        {
+                          "Name": "Background",
+                          "ClassName": "Frame",
+                          "Properties": {
+                            "Size": {
+                              "UDim2": [
+                                [
+                                  1,
+                                  0
+                                ],
+                                [
+                                  1,
+                                  0
+                                ]
+                              ]
+                            },
+                            "BackgroundColor3": {
+                              "Color3": [
+                                0.0706,
+                                0.0941,
+                                0.149
+                              ]
+                            },
+                            "BackgroundTransparency": 0.12
+                          },
+                          "Children": [
+                            {
+                              "Name": "Corner",
+                              "ClassName": "UICorner",
+                              "Properties": {
+                                "CornerRadius": {
+                                  "UDim": [
+                                    0,
+                                    12
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "Name": "Stroke",
+                              "ClassName": "UIStroke",
+                              "Properties": {
+                                "Color": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "Thickness": 3
+                              }
+                            },
+                            {
+                              "Name": "TitleLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.58,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0,
+                                      4
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "FredokaOne",
+                                "Text": "PIT #6 \u2014 OPEN",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.5804,
+                                    0.6392,
+                                    0.7216
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            },
+                            {
+                              "Name": "SubLabel",
+                              "ClassName": "TextLabel",
+                              "Properties": {
+                                "Size": {
+                                  "UDim2": [
+                                    [
+                                      1,
+                                      -12
+                                    ],
+                                    [
+                                      0.36,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "Position": {
+                                  "UDim2": [
+                                    [
+                                      0,
+                                      6
+                                    ],
+                                    [
+                                      0.6,
+                                      0
+                                    ]
+                                  ]
+                                },
+                                "BackgroundTransparency": 1,
+                                "Font": "GothamBold",
+                                "Text": "Joins Auto-Claim This Bay",
+                                "TextColor3": {
+                                  "Color3": [
+                                    0.8863,
+                                    0.9098,
+                                    0.9412
+                                  ]
+                                },
+                                "TextScaled": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Name": "PitRoof",
+                  "ClassName": "Part",
+                  "Properties": {
+                    "Size": [
+                      16,
+                      0.6,
+                      18
+                    ],
+                    "Color": {
+                      "Color3": [
+                        0.0941,
+                        0.1333,
+                        0.2118
+                      ]
+                    },
+                    "Material": "SmoothPlastic",
+                    "Anchored": true,
+                    "CanCollide": false,
+                    "CastShadow": false,
+                    "TopSurface": "Smooth",
+                    "BottomSurface": "Smooth",
+                    "Position": [
+                      69.02,
+                      8.7,
+                      26
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,14 @@
   "name": "BuildACar",
   "tree": {
     "$className": "DataModel",
+    "Workspace": {
+      "$properties": {
+        "FilteringEnabled": true
+      },
+      "BuildACarWorld": {
+        "$path": "world/BuildACarWorld.model.json"
+      }
+    },
     "ReplicatedStorage": {
       "Shared": {
         "$path": "src/shared"

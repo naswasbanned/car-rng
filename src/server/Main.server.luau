@@ -13,14 +13,15 @@ local SpinService = require(Services.SpinService)
 
 Remotes.InitServer()
 
-HubService.Init()
 DataService.Init()
 InventoryService.Init()
 SpinService.Init()
+HubService.Init()
 
+-- Start HubService before DataService so pit claiming listens to ProfileLoaded immediately.
 HubService.Start()
 DataService.Start()
 InventoryService.Start()
 SpinService.Start()
 
-print("[BuildACar] Server services started (M3)")
+print("[BuildACar] Server services started (M3 + Pre-Rendered Hub & Pits)")
