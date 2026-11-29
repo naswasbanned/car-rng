@@ -17,6 +17,9 @@ type PitSlot = {
 	Model: Model,
 	Anchor: BasePart,
 	Trim: BasePart?,
+	FasciaStripe: BasePart?,
+	PodiumStripe: BasePart?,
+	LightBar: BasePart?,
 	TitleLabel: TextLabel?,
 	SubLabel: TextLabel?,
 	Stroke: UIStroke?,
@@ -25,25 +28,30 @@ type PitSlot = {
 	CarModel: Model?,
 }
 
+-- 8 vibrant F1 Team Livery accent colors for Pit_1 .. Pit_8
 local PIT_ACCENT_COLORS: { Color3 } = {
-	Color3.fromRGB(56, 189, 248),
-	Color3.fromRGB(74, 222, 128),
-	Color3.fromRGB(250, 204, 21),
-	Color3.fromRGB(192, 132, 252),
-	Color3.fromRGB(251, 113, 133),
-	Color3.fromRGB(34, 211, 238),
+	Color3.fromRGB(0, 119, 200), -- Racing Blue
+	Color3.fromRGB(220, 38, 38), -- Scuderia Red
+	Color3.fromRGB(0, 139, 71), -- British Racing Green
+	Color3.fromRGB(249, 115, 22), -- Papaya Orange
+	Color3.fromRGB(20, 184, 166), -- Silver Arrows Teal
+	Color3.fromRGB(236, 72, 153), -- Racing Pink
+	Color3.fromRGB(247, 209, 23), -- Motorsport Yellow
+	Color3.fromRGB(168, 85, 247), -- Apex Purple
 }
 
 local UNCLAIMED_TRIM_COLOR = Color3.fromRGB(100, 116, 139)
 local UNCLAIMED_SIGN_COLOR = Color3.fromRGB(148, 163, 184)
+local DEFAULT_FASCIA_COLOR = Color3.fromRGB(0, 119, 200)
+local DEFAULT_PODIUM_COLOR = Color3.fromRGB(0, 139, 71)
 
 local WORLD_FOLDER_NAME = "BuildACarWorld"
 
 local HubService = {}
 
 local started = false
-local beltStartCFrame = CFrame.new(-1.5, 4.7, -56)
-local beltEndCFrame = CFrame.new(69.5, 4.7, -56)
+local beltStartCFrame = CFrame.new(0, 5.4, -48)
+local beltEndCFrame = CFrame.new(0, 5.4, 48)
 
 local pitSlots: { PitSlot } = {}
 local playerToPit: { [Player]: PitSlot } = {}
@@ -80,11 +88,12 @@ local function assignCharacterCollisionGroup(character: Model)
 end
 
 local function findPitSignRefs(pitModel: Model): (TextLabel?, TextLabel?, UIStroke?)
-	local backWall = pitModel:FindFirstChild("PitBackWall")
-	if backWall == nil then
+	local signParent = pitModel:FindFirstChild("RoofPodium")
+		or pitModel:FindFirstChild("PitBackWall")
+	if signParent == nil then
 		return nil, nil, nil
 	end
-	local sign = backWall:FindFirstChild("StationSign")
+	local sign = signParent:FindFirstChild("StationSign")
 	if sign == nil then
 		return nil, nil, nil
 	end
@@ -142,6 +151,9 @@ local function indexPrebuiltHub()
 						then rawIndex
 						else (#pitSlots + 1)
 					local trimInst = child:FindFirstChild("PitTrim")
+					local fasciaInst = child:FindFirstChild("GarageFasciaStripe")
+					local podiumInst = child:FindFirstChild("RoofPodiumStripe")
+					local lightBarInst = child:FindFirstChild("GantryLightBar")
 					local padInst = child:FindFirstChild("PitPad")
 					local promptInst = if padInst ~= nil
 						then padInst:FindFirstChildWhichIsA("ProximityPrompt")
@@ -154,6 +166,15 @@ local function indexPrebuiltHub()
 						Anchor = anchor,
 						Trim = if trimInst ~= nil and trimInst:IsA("BasePart")
 							then trimInst
+							else nil,
+						FasciaStripe = if fasciaInst ~= nil and fasciaInst:IsA("BasePart")
+							then fasciaInst
+							else nil,
+						PodiumStripe = if podiumInst ~= nil and podiumInst:IsA("BasePart")
+							then podiumInst
+							else nil,
+						LightBar = if lightBarInst ~= nil and lightBarInst:IsA("BasePart")
+							then lightBarInst
 							else nil,
 						TitleLabel = titleLabel,
 						SubLabel = subLabel,
@@ -218,18 +239,27 @@ local function claimPitForPlayer(player: Player, profile: Types.PlayerProfileDat
 	if pit.Trim ~= nil then
 		pit.Trim.Color = accent
 	end
+	if pit.FasciaStripe ~= nil then
+		pit.FasciaStripe.Color = accent
+	end
+	if pit.PodiumStripe ~= nil then
+		pit.PodiumStripe.Color = accent
+	end
+	if pit.LightBar ~= nil then
+		pit.LightBar.Color = accent
+	end
 	if pit.TitleLabel ~= nil then
-		pit.TitleLabel.Text = string.upper(player.DisplayName) .. "'S PIT"
+		pit.TitleLabel.Text = string.upper(player.DisplayName) .. "'S F1 PIT"
 		pit.TitleLabel.TextColor3 = accent
 	end
 	if pit.SubLabel ~= nil then
-		pit.SubLabel.Text = string.format("Pit #%d • Live Car Showcase", pit.Index)
+		pit.SubLabel.Text = string.format("F1 Pit #%d • Live Car Showcase", pit.Index)
 	end
 	if pit.Stroke ~= nil then
 		pit.Stroke.Color = accent
 	end
 	if pit.Prompt ~= nil then
-		pit.Prompt.ObjectText = player.DisplayName .. "'s Pit"
+		pit.Prompt.ObjectText = player.DisplayName .. "'s F1 Pit"
 	end
 
 	updatePitCar(pit, profile.Equipped)
@@ -252,18 +282,27 @@ local function releasePitForPlayer(player: Player)
 	if pit.Trim ~= nil then
 		pit.Trim.Color = UNCLAIMED_TRIM_COLOR
 	end
+	if pit.FasciaStripe ~= nil then
+		pit.FasciaStripe.Color = DEFAULT_FASCIA_COLOR
+	end
+	if pit.PodiumStripe ~= nil then
+		pit.PodiumStripe.Color = DEFAULT_PODIUM_COLOR
+	end
+	if pit.LightBar ~= nil then
+		pit.LightBar.Color = DEFAULT_PODIUM_COLOR
+	end
 	if pit.TitleLabel ~= nil then
-		pit.TitleLabel.Text = string.format("PIT #%d — OPEN", pit.Index)
+		pit.TitleLabel.Text = string.format("F1 PIT #%d — OPEN", pit.Index)
 		pit.TitleLabel.TextColor3 = UNCLAIMED_SIGN_COLOR
 	end
 	if pit.SubLabel ~= nil then
-		pit.SubLabel.Text = "Joins Auto-Claim This Bay"
+		pit.SubLabel.Text = "Auto-Claims on Join • Showcase Car"
 	end
 	if pit.Stroke ~= nil then
 		pit.Stroke.Color = UNCLAIMED_SIGN_COLOR
 	end
 	if pit.Prompt ~= nil then
-		pit.Prompt.ObjectText = string.format("Car Pit #%d", pit.Index)
+		pit.Prompt.ObjectText = string.format("F1 Pit #%d", pit.Index)
 	end
 end
 
