@@ -3,12 +3,15 @@
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 
+local DrivingController = require(script.Parent.DrivingController)
 local GarageController = require(script.Parent.GarageController)
 local SpinController = require(script.Parent.SpinController)
 local StateController = require(script.Parent.StateController)
+local DrivingHud = require(script.Parent.UI.DrivingHud)
 local GarageModal = require(script.Parent.UI.GarageModal)
 local HubHud = require(script.Parent.UI.HubHud)
 local SpinModal = require(script.Parent.UI.SpinModal)
+local SummaryModal = require(script.Parent.UI.SummaryModal)
 
 local HudController = {}
 
@@ -30,6 +33,8 @@ function HudController.Start()
 	HubHud.Mount(playerGui)
 	SpinModal.Mount(playerGui)
 	GarageModal.Mount(playerGui)
+	DrivingHud.Mount(playerGui)
+	SummaryModal.Mount(playerGui)
 
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
 		if player ~= localPlayer then
@@ -44,7 +49,7 @@ function HudController.Start()
 		elseif stationType == "Garage" then
 			GarageController.Open()
 		elseif stationType == "DistanceTest" then
-			StateController.PushToast("Info", "Distance Test unlocks in M5!")
+			DrivingController.RequestStartDistanceTest()
 		elseif stationType == "RaceQueue" then
 			StateController.PushToast("Info", "Versus Race unlocks in M6!")
 		end

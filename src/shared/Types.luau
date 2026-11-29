@@ -171,6 +171,25 @@ export type PurchaseResultPayload = {
 	IsMaxLevel: boolean?,
 }
 
+export type DistanceTestPhase = "Running" | "Ended" | "Aborted"
+
+export type DistanceTestStatePayload = {
+	Phase: DistanceTestPhase,
+	CarModelName: string?,
+	TrackStartZ: number?,
+	TrackCenterX: number?,
+	TrackLength: number?,
+	StartTime: number?,
+	MaxFuelSeconds: number?,
+	Stats: ComputedCarStats?,
+	SuspensionStat: number?,
+	FinalDistance: number?,
+	OldBest: number?,
+	NewBest: number?,
+	LuckGained: number?,
+	Reason: string?,
+}
+
 local Types = {}
 
 return table.freeze(Types)

@@ -6,6 +6,7 @@ local Fusion = require(ReplicatedStorage.Packages.Fusion)
 local Shared = ReplicatedStorage.Shared
 local SpinConfig = require(Shared.Config.SpinConfig)
 
+local DrivingController = require(script.Parent.Parent.DrivingController)
 local GarageController = require(script.Parent.Parent.GarageController)
 local SpinController = require(script.Parent.Parent.SpinController)
 local StateController = require(script.Parent.Parent.StateController)
@@ -21,6 +22,8 @@ function HubHud.Mount(parent: Instance): ScreenGui
 
 	local isHubVisible = scope:Computed(function(use): boolean
 		return use(StateController.ActiveModal) == "None"
+			and not use(DrivingController.IsDriving)
+			and use(DrivingController.SummaryData) == nil
 	end)
 
 	local coinsText = scope:Computed(function(use): string
