@@ -47,6 +47,18 @@ local DEFAULT_PODIUM_COLOR = Color3.fromRGB(0, 139, 71)
 
 local WORLD_FOLDER_NAME = "BuildACarWorld"
 
+local STRAY_IMPORT_NAMES: { [string]: boolean } = {
+	F1_Pitstop = true,
+	F1_pitstop = true,
+	f1_pitstop = true,
+	batch1_bodies = true,
+	batch2_engines = true,
+	batch3_wheels = true,
+	batch4_suspensions = true,
+	batch5_boosters = true,
+	Baseplate = true,
+}
+
 local HubService = {}
 
 local started = false
@@ -200,7 +212,7 @@ local function updateGarageCar(slot: GarageSlot, equipped: Types.EquippedLoadout
 		CollisionGroup = "HubWorld",
 	})
 	car.Name = "GarageCar_" .. tostring(slot.Index)
-	car:PivotTo(slot.Anchor.CFrame * CFrame.new(0, 1.85, 0))
+	car:PivotTo(slot.Anchor.CFrame * CFrame.new(0, 1.8, 0))
 	car.Parent = slot.Model
 	slot.CarModel = car
 end
@@ -310,7 +322,16 @@ function HubService.GetPlayerGarage(player: Player): Model?
 	return if slot ~= nil then slot.Model else nil
 end
 
+local function cleanupStrayWorkspaceImports()
+	for _, child in ipairs(Workspace:GetChildren()) do
+		if STRAY_IMPORT_NAMES[child.Name] then
+			child:Destroy()
+		end
+	end
+end
+
 function HubService.Init()
+	cleanupStrayWorkspaceImports()
 	registerCollisionGroups()
 	indexPrebuiltHub()
 end
