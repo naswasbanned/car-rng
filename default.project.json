@@ -93,6 +93,24 @@
       },
       "Packages": {
         "$path": "Packages"
+      },
+      "CarAssets": {
+        "$className": "Folder",
+        "batch1_bodies": {
+          "$path": "assets/cars/batch1_bodies.rbxm"
+        },
+        "batch2_engines": {
+          "$path": "assets/cars/batch2_engines.rbxm"
+        },
+        "batch3_wheels": {
+          "$path": "assets/cars/batch3_wheels.rbxm"
+        },
+        "batch4_suspensions": {
+          "$path": "assets/cars/batch4_suspensions.rbxm"
+        },
+        "batch5_boosters": {
+          "$path": "assets/cars/batch5_boosters.rbxm"
+        }
       }
     },
     "ServerScriptService": {

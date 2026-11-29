@@ -12,22 +12,46 @@ export type BuildCarOptions = {
 
 local CarBuilder = {}
 
-local assetCacheBuilt = false
-local assetTemplates: { [string]: Instance } = {}
+type AssetEntry = {
+	Template: Instance,
+	AuthoredPivot: CFrame,
+}
 
-local function getAssetTemplate(partId: string): Instance?
+local assetCacheBuilt = false
+local assetTemplates: { [string]: AssetEntry } = {}
+
+local function computeAuthoredPivot(inst: Instance, batchRoot: Instance?): CFrame
+	if inst:IsA("Model") then
+		local boxCFrame = inst:GetBoundingBox()
+		if batchRoot ~= nil and batchRoot:IsA("Model") then
+			local batchPos = batchRoot:GetPivot().Position
+			return CFrame.new(boxCFrame.Position.X, batchPos.Y, batchPos.Z)
+		end
+		return CFrame.new(boxCFrame.Position)
+	elseif inst:IsA("BasePart") then
+		return CFrame.new(inst.Position)
+	end
+	return CFrame.new(0, 0, 0)
+end
+
+local function getAssetEntry(partId: string): AssetEntry?
 	if not assetCacheBuilt then
 		assetCacheBuilt = true
 		local assetsFolder = ReplicatedStorage:FindFirstChild("CarAssets")
 		if assetsFolder ~= nil then
-			for _, desc in ipairs(assetsFolder:GetDescendants()) do
-				if
-					(desc:IsA("Model") or desc:IsA("BasePart"))
-					and PartCatalog.GetPart(desc.Name) ~= nil
-				then
-					local existing: Instance? = assetTemplates[desc.Name]
-					if existing == nil then
-						assetTemplates[desc.Name] = desc
+			for _, batchChild in ipairs(assetsFolder:GetChildren()) do
+				for _, desc in ipairs(batchChild:GetDescendants()) do
+					if
+						(desc:IsA("Model") or desc:IsA("BasePart"))
+						and PartCatalog.GetPart(desc.Name) ~= nil
+					then
+						local existing: AssetEntry? = assetTemplates[desc.Name]
+						if existing == nil then
+							assetTemplates[desc.Name] = {
+								Template = desc,
+								AuthoredPivot = computeAuthoredPivot(desc, batchChild),
+							}
+						end
 					end
 				end
 			end
@@ -76,22 +100,28 @@ local function styleAndAttachMeshPart(
 	end
 end
 
-local function attachAssetTemplate(
+local function attachAssetEntry(
 	parentModel: Model,
 	root: BasePart?,
-	template: Instance,
+	entry: AssetEntry,
 	targetCFrame: CFrame,
 	anchored: boolean,
-	collisionGroup: string?
+	collisionGroup: string?,
+	centerBounds: boolean?,
+	scaleFactor: number?
 ): Instance
-	local clone = template:Clone()
+	local clone = entry.Template:Clone()
 	if clone:IsA("Model") then
+		if centerBounds then
+			local boxCFrame = clone:GetBoundingBox()
+			clone.WorldPivot = CFrame.new(boxCFrame.Position)
+		else
+			clone.WorldPivot = entry.AuthoredPivot
+		end
 		clone:PivotTo(targetCFrame)
-		-- If an imported model's pivot was offset away from its geometry, recenter cleanly
-		local boxCFrame = clone:GetBoundingBox()
-		if (boxCFrame.Position - targetCFrame.Position).Magnitude > 8 then
-			local delta = targetCFrame.Position - boxCFrame.Position
-			clone:PivotTo(clone:GetPivot() + delta)
+		if scaleFactor ~= nil and math.abs(scaleFactor - 1) > 0.01 then
+			clone:ScaleTo(scaleFactor)
+			clone:PivotTo(targetCFrame)
 		end
 		for _, desc in ipairs(clone:GetDescendants()) do
 			if desc:IsA("BasePart") then
@@ -159,17 +189,40 @@ function CarBuilder.BuildPartPreview(partId: string): Model
 	local model = Instance.new("Model")
 	model.Name = if def ~= nil then def.Id else "UnknownPart"
 
-	local template = getAssetTemplate(partId)
-	if template ~= nil then
-		local attached = attachAssetTemplate(model, nil, template, CFrame.new(0, 0, 0), true, nil)
-		if attached:IsA("BasePart") then
-			model.PrimaryPart = attached
-		else
-			local primary = attached:FindFirstChildWhichIsA("BasePart", true)
-			if primary ~= nil then
-				model.PrimaryPart = primary
+	local entry = getAssetEntry(partId)
+	if entry ~= nil then
+		local previewRoot = makePart(
+			"PreviewRoot",
+			Vector3.new(1, 1, 1),
+			CFrame.new(0, 0, 0),
+			Color3.fromRGB(255, 255, 255),
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Block,
+			false,
+			true,
+			nil,
+			false
+		)
+		previewRoot.Transparency = 1
+		previewRoot.Parent = model
+		model.PrimaryPart = previewRoot
+
+		local previewScale = 1.0
+		if def ~= nil then
+			if def.Slot == "Body" then
+				previewScale = 0.44
+			elseif def.Slot == "Engine" then
+				previewScale = 1.25
+			elseif def.Slot == "Wheels" then
+				previewScale = 1.15
+			elseif def.Slot == "Suspension" then
+				previewScale = 1.55
+			elseif def.Slot == "Booster" then
+				previewScale = 1.05
 			end
 		end
+
+		attachAssetEntry(model, nil, entry, CFrame.new(0, 0, 0), true, nil, true, previewScale)
 		return model
 	end
 
@@ -297,10 +350,10 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 1. Body
 	local bodyDef = PartCatalog.GetPart(equipped.Body)
-	local bodyTemplate = getAssetTemplate(equipped.Body)
-	if bodyTemplate ~= nil then
+	local bodyEntry = getAssetEntry(equipped.Body)
+	if bodyEntry ~= nil then
 		chassis.Transparency = 1
-		attachAssetTemplate(model, chassis, bodyTemplate, origin, anchored, collisionGroup)
+		attachAssetEntry(model, chassis, bodyEntry, origin, anchored, collisionGroup, false, nil)
 	else
 		local bodyColor = if bodyDef ~= nil
 			then PartCatalog.GetRarityColor(bodyDef.Rarity)
@@ -357,15 +410,17 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 2. Engine (front hood block)
 	local engineDef = PartCatalog.GetPart(equipped.Engine)
-	local engineTemplate = getAssetTemplate(equipped.Engine)
-	if engineTemplate ~= nil then
-		attachAssetTemplate(
+	local engineEntry = getAssetEntry(equipped.Engine)
+	if engineEntry ~= nil then
+		attachAssetEntry(
 			model,
 			chassis,
-			engineTemplate,
+			engineEntry,
 			origin * CFrame.new(0, 1.15, -3.25),
 			anchored,
-			collisionGroup
+			collisionGroup,
+			false,
+			nil
 		)
 	else
 		local engineColor = if engineDef ~= nil
@@ -408,7 +463,7 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 3. Suspension (4 corner struts)
 	local suspDef = PartCatalog.GetPart(equipped.Suspension)
-	local suspTemplate = getAssetTemplate(equipped.Suspension)
+	local suspEntry = getAssetEntry(equipped.Suspension)
 	local suspColor = if suspDef ~= nil
 		then PartCatalog.GetRarityColor(suspDef.Rarity)
 		else Color3.fromRGB(156, 163, 175)
@@ -422,16 +477,18 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 	}
 
 	for _, entry in ipairs(wheelOffsets) do
-		local strutPos = origin * CFrame.new(entry.Offset.X * 0.82, 0.05, entry.Offset.Z)
-		if suspTemplate ~= nil then
+		local strutPos = origin * CFrame.new(entry.Offset.X * 0.80, -0.15, entry.Offset.Z)
+		if suspEntry ~= nil then
 			local mirrorYaw = if entry.Offset.X < 0 then math.pi else 0
-			attachAssetTemplate(
+			attachAssetEntry(
 				model,
 				chassis,
-				suspTemplate,
+				suspEntry,
 				strutPos * CFrame.Angles(0, mirrorYaw, 0),
 				anchored,
-				collisionGroup
+				collisionGroup,
+				false,
+				nil
 			)
 		else
 			local strut = makePart(
@@ -452,7 +509,7 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 4. Wheels (4 corners)
 	local wheelDef = PartCatalog.GetPart(equipped.Wheels)
-	local wheelTemplate = getAssetTemplate(equipped.Wheels)
+	local wheelEntry = getAssetEntry(equipped.Wheels)
 	local wheelColor = if wheelDef ~= nil
 		then PartCatalog.GetRarityColor(wheelDef.Rarity)
 		else Color3.fromRGB(156, 163, 175)
@@ -461,15 +518,17 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 		else Enum.Material.SmoothPlastic
 
 	for _, entry in ipairs(wheelOffsets) do
-		if wheelTemplate ~= nil then
+		if wheelEntry ~= nil then
 			local flipYaw = if entry.Offset.X < 0 then math.pi else 0
-			attachAssetTemplate(
+			attachAssetEntry(
 				model,
 				chassis,
-				wheelTemplate,
+				wheelEntry,
 				origin * CFrame.new(entry.Offset) * CFrame.Angles(0, flipYaw, 0),
 				anchored,
-				collisionGroup
+				collisionGroup,
+				false,
+				nil
 			)
 		else
 			local wheel = makePart(
@@ -490,15 +549,17 @@ function CarBuilder.BuildCarModel(equipped: Types.EquippedLoadout, options: Buil
 
 	-- 5. Booster (rear thrusters)
 	local boosterDef = PartCatalog.GetPart(equipped.Booster)
-	local boosterTemplate = getAssetTemplate(equipped.Booster)
-	if boosterTemplate ~= nil then
-		attachAssetTemplate(
+	local boosterEntry = getAssetEntry(equipped.Booster)
+	if boosterEntry ~= nil then
+		attachAssetEntry(
 			model,
 			chassis,
-			boosterTemplate,
-			origin * CFrame.new(0, 0.55, 5.75),
+			boosterEntry,
+			origin * CFrame.new(0, 0.45, 5.75),
 			anchored,
-			collisionGroup
+			collisionGroup,
+			false,
+			nil
 		)
 	else
 		local boosterColor = if boosterDef ~= nil
