@@ -6,6 +6,7 @@ export type NormalRarity = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary"
 export type SpecialRarity = "Special" | "Mythic" | "Divine"
 export type Rarity = NormalRarity | SpecialRarity
 export type PartSource = "Spin" | "Belt"
+export type PlayerRunMode = "Hub" | "DistanceTest" | "VersusRace"
 
 export type CarStats = {
 	TopSpeed: number,
@@ -106,6 +107,43 @@ export type ErrorCode =
 	| "TOO_FAR"
 	| "QUEUE_FULL"
 	| "INVALID_PAYLOAD"
+
+export type ProfileDeltaPayload = {
+	Coins: number?,
+	LuckPoints: number?,
+	BestDistance: number?,
+	UpdatedPart: OwnedPartRecord?,
+	Equipped: EquippedLoadout?,
+}
+
+export type SpinResultPayload = {
+	Ok: boolean,
+	Reason: ErrorCode?,
+	PartId: string?,
+	Slot: Slot?,
+	Rarity: NormalRarity?,
+	IsNew: boolean?,
+	PreviousLevel: number?,
+	NewLevel: number?,
+	Copies: number?,
+	CopiesNeeded: number?,
+	IsMaxLevel: boolean?,
+}
+
+export type EquipResultPayload = {
+	Ok: boolean,
+	Reason: ErrorCode?,
+	Slot: Slot?,
+	PartId: string?,
+	Equipped: EquippedLoadout?,
+}
+
+export type ToastKind = "Info" | "Success" | "Warning" | "Error"
+
+export type ToastPayload = {
+	Kind: ToastKind,
+	Message: string,
+}
 
 local Types = {}
 
